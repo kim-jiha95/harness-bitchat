@@ -1,0 +1,29 @@
+# Optional workflow when the GIT REPOSITORY ROOT contains both `bitchat/` and `harness-bitchat/`.
+# Install: copy to `.github/workflows/evaluator-smoke.yml` at that root.
+#
+# If your git root is only `bitchat/`, merge these steps into bitchat/.github/workflows and
+# drop `working-directory`, or set it to `.`.
+
+name: Harness smoke (swift test)
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'bitchat/**'
+      - 'harness-bitchat/**'
+
+jobs:
+  swift-tests:
+    name: swift test (bitchat package)
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: bitchat
+    steps:
+      - uses: actions/checkout@v5
+      - uses: swift-actions/setup-swift@v2
+      - name: Build
+        run: swift build
+      - name: Test
+        run: swift test --parallel

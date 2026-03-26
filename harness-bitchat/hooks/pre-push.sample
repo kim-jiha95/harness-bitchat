@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Install: copy to .git/hooks/pre-push (repo root) or use core.hooksPath.
+set -euo pipefail
+ROOT="$(git rev-parse --show-toplevel)"
+VERIFY="${ROOT}/harness-bitchat/scripts/verify-project.sh"
+if [[ -x "${VERIFY}" ]]; then
+  exec "${VERIFY}"
+fi
+echo "skip: ${VERIFY} not found or not executable"

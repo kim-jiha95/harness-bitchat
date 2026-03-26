@@ -1,0 +1,7 @@
+.DS_Store
+*.xcuserstate
+xcuserdata/
+
+# SwiftPM (harness package)
+harness-bitchat/.build/
+harness-bitchat/.swiftpm/
